@@ -1,12 +1,15 @@
+
 """MCP server: live stock and prices for Campus Mart.
 
-Run by agent.py through MCP (stdio). To test it alone:  python stock_server.py
+Run by agent.py through MCP (stdio).
+To test it alone: python stock_server.py
 """
+
 from fastmcp import FastMCP
 
 mcp = FastMCP("stock-server")
 
-# A tiny "database": product -> size, quantity on shelf, price in Rs.
+# Product database
 STOCK = {
     "milk": {"size": "1 litre", "qty": 24, "price": 280},
     "rice": {"size": "5 kg", "qty": 0, "price": 1650},
@@ -21,13 +24,24 @@ STOCK = {
 def check_stock(item: str) -> dict:
     """Check whether one product is in stock, and its price in Rs.
     Use a short product name like "rice" or "cooking oil"."""
-    query = item.lower()
 
-    # TODO 4: loop over STOCK.items(). If a product name is inside `query`, return:
-    #   {"item": name, "size": ..., "in_stock": qty > 0, "quantity": ..., "price_rs": ...}
-    # If no product matches, return:
-    #   {"error": "item not found", "available_items": list(STOCK)}
-    return {"error": "TODO 4 not done yet"}
+    query = item.lower().strip()
+
+    # TODO 4: Completed
+    for name, details in STOCK.items():
+        if name in query:
+            return {
+                "item": name,
+                "size": details["size"],
+                "in_stock": details["qty"] > 0,
+                "quantity": details["qty"],
+                "price_rs": details["price"]
+            }
+
+    return {
+        "error": "item not found",
+        "available_items": list(STOCK)
+    }
 
 
 if __name__ == "__main__":
